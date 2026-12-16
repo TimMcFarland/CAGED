@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAGED Method — Major & Minor Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --bg-card: #ffffff;
+      --ink: #1c1c1e;
+      --muted: #8e8e93;
+      --muted-2: #aeaeb2;
+      --line: rgba(28, 28, 30, 0.06);
+      --accent: #2f6bff;
+      --accent-soft: #e8efff;
+      --black: #111111;
+      --root: #ffb020;
+      --chord: #5b8cff;
+      --pent: #34c759;
+      --radius: 28px;
+      --radius-sm: 18px;
+      --radius-pill: 999px;
+      --font: "Poppins", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --shadow: 0 18px 40px rgba(28, 28, 30, 0.08);
+      --shadow-soft: 0 10px 28px rgba(28, 28, 30, 0.06);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --pastel-1: #f3e9ff;
+      --pastel-2: #ffe8d6;
+      --pastel-3: #dff4ff;
+      --pastel-4: #ffe3ea;
+      --pastel-5: #e7f8ef;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      line-height: 1.45;
+      background: var(--bg);
+    }
+
+    .app-shell {
+      width: min(430px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #fafafa;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.03), 0 30px 80px rgba(0,0,0,0.08);
+    }
+
+    @media (min-width: 900px) {
+      body {
+        background:
+          radial-gradient(circle at 20% 10%, #ffffff 0%, transparent 40%),
+          radial-gradient(circle at 80% 0%, #eef2ff 0%, transparent 35%),
+          var(--bg);
+        padding: 2rem 1rem 3rem;
+      }
+      .app-shell {
+        width: min(980px, 100%);
+        border-radius: 36px;
+        overflow: hidden;
+        min-height: auto;
+      }
+    }
+
+    .wrap {
+      padding: 1.35rem 1.25rem 2.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 0.55rem 0 0.35rem;
+      animation: rise 0.65s var(--ease) both;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: var(--ink);
+      max-width: 12ch;
+    }
+    .hero-copy p {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      max-width: 28rem;
+    }
+    .hero-copy strong { color: var(--ink); font-weight: 650; }
+
+    details.how {
+      margin-top: 1.1rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+    details.how summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 650;
+      font-size: 0.92rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    details.how summary::-webkit-details-marker { display: none; }
+    details.how summary::before {
+      content: "";
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(-45deg);
+      transition: transform 0.2s var(--ease);
+    }
+    details.how[open] summary::before { transform: rotate(45deg); }
+    details.how ol {
+      margin: 0.7rem 0 0.15rem;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    details.how li { margin: 0.32rem 0; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 0.85rem;
+      align-items: center;
+      margin: 1.15rem 0 1rem;
+      padding: 0.85rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0.75rem;
+      z-index: 8;
+    }
+    .ctrl-label {
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .key-tabs, .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .mode-tabs { margin-left: auto; }
+    .key-tabs button,
+    .mode-tabs button {
+      appearance: none;
+      border: none;
+      background: #f1f2f4;
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 0.48rem 0.85rem;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .key-tabs button:hover,
+    .mode-tabs button:hover {
+      color: var(--ink);
+      background: #e9eaee;
+    }
+    .key-tabs button.active,
+    .mode-tabs button.active {
+      background: var(--black);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.16);
+    }
+
+    .key-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .key-meta strong { color: var(--ink); font-weight: 650; }
+    .chips { display: inline-flex; flex-wrap: wrap; gap: 0.28rem; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .dot.root { background: #2b2118; }
+    .dot.chord { background: #efe4d4; box-shadow: inset 0 0 0 1px #3a2d22; }
+    .dot.pent { background: #d5e0cf; box-shadow: inset 0 0 0 1px #4a5a45; }
+
+    .shapes {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 900px) {
+      .shapes { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border-radius: var(--radius);
+      padding: 1.15rem 1.15rem 1.05rem;
+      box-shadow: var(--shadow-soft);
+      animation: rise 0.5s var(--ease) both;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+    .card.tone-0 { background: var(--pastel-1); }
+    .card.tone-1 { background: var(--pastel-2); }
+    .card.tone-2 { background: var(--pastel-3); }
+    .card.tone-3 { background: var(--pastel-4); }
+    .card.tone-4 { background: var(--pastel-5); }
+
+    .card:nth-child(1) { animation-delay: 0.02s; }
+    .card:nth-child(2) { animation-delay: 0.06s; }
+    .card:nth-child(3) { animation-delay: 0.1s; }
+    .card:nth-child(4) { animation-delay: 0.14s; }
+    .card:nth-child(5) { animation-delay: 0.18s; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+      align-items: flex-start;
+    }
+    .card-title-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .shape-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      display: grid;
+      place-items: center;
+      font-weight: 750;
+      font-size: 1.05rem;
+      color: var(--ink);
+      flex: 0 0 auto;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .card h3 em {
+      font-style: normal;
+      font-weight: 800;
+    }
+    .card .desc {
+      margin: 0.28rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      max-width: 28rem;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      justify-content: flex-end;
+    }
+    .meta-line {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .play-btn {
+      appearance: none;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      color: #fff;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+      padding: 0;
+    }
+    .play-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.22);
+    }
+    .play-btn.playing {
+      background: var(--accent);
+      animation: pulse-play 1.1s ease-in-out infinite;
+    }
+    .play-btn .icon {
+      font-size: 0.78rem;
+      line-height: 1;
+      margin-left: 2px;
+    }
+    .play-label {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .scale-control {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      margin-top: 0.15rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    .scale-control input[type="range"] {
+      flex: 1;
+      min-width: 120px;
+      accent-color: var(--black);
+      cursor: pointer;
+    }
+    .scale-control .scale-value {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 2.6rem;
+      text-align: right;
+    }
+
+    .fretboard {
+      width: 100%;
+      overflow-x: auto;
+      padding: 0.55rem 0.35rem;
+      background: rgba(255,255,255,0.45);
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg.fb {
+      display: block;
+      height: auto;
+      max-width: none;
+      border-radius: 12px;
+      flex: 0 0 auto;
+      transition: width 0.15s ease;
+    }
+    svg.fb .pent-layer {
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    svg.fb[data-mode="pent"] .pent-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-play {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @media (max-width: 720px) {
+      .mode-tabs { margin-left: 0; width: 100%; }
+      .meta-line { text-align: left; }
+      .card-actions { justify-content: flex-start; width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Playing the shapes.</h1>
+        <p>
+          CAGED for <strong>major</strong> and <strong>minor</strong> —
+          hear each voicing, then map the neck in every key.
+        </p>
+      </div>
+      <details class="how" id="how"></details>
+    </header>
+
+    <div class="controls">
+      <span class="ctrl-label">Quality</span>
+      <div class="key-tabs" id="qualityTabs" role="tablist" aria-label="Scale quality"></div>
+      <span class="ctrl-label">Key</span>
+      <div class="key-tabs" id="keyTabs" role="tablist" aria-label="Key"></div>
+      <div class="mode-tabs" role="tablist" aria-label="Display mode">
+        <button type="button" data-mode="chord" class="active">Chord shape</button>
+        <button type="button" data-mode="pent">+ Pentatonic</button>
+      </div>
+      <div class="scale-control">
+        <span class="ctrl-label">Diagram size</span>
+        <input
+          id="diagramScale"
+          type="range"
+          min="70"
+          max="200"
+          value="100"
+          step="5"
+          aria-label="Diagram size for all chord shapes"
+        />
+        <span class="scale-value" id="diagramScaleValue">100%</span>
+      </div>
+    </div>
+
+    <div class="key-meta" id="keyMeta"></div>
+    <div class="legend" id="legend"></div>
+
+    <div class="shapes" id="shapes"></div>
+
+    <footer id="footer"></footer>
+  </div>
+  </div>
+
+  <script src="data/caged.js"></script>
+  <script>
+    const data = window.CAGED_DATA;
+    let currentQuality = "major";
+    let currentKey = "C";
+    let mode = "chord";
+    let diagramScale = 1;
+
+    const STRING_NAMES = ["E", "A", "D", "G", "B", "e"];
+    /** Open-string MIDI notes: low E2 → high E4 */
+    const OPEN_MIDI = [40, 45, 50, 55, 59, 64];
+
+    let audioCtx = null;
+    let activeNodes = [];
+    let playingButton = null;
+
+    function currentQualityData() {
+      return data.qualities[currentQuality];
+    }
+
+    function currentKeyData() {
+      return currentQualityData().keys[currentKey];
+    }
+
+    function currentLegend() {
+      return data.meta.legend[currentQuality];
+    }
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v);
+      }
+      for (const child of [].concat(children)) {
+        if (child == null) continue;
+        node.append(child.nodeType ? child : document.createTextNode(child));
+      }
+      return node;
+    }
+
+    function renderHow() {
+      const steps = data.meta.howToFollow[currentQuality];
+      const how = document.getElementById("how");
+      const wasOpen = how.open;
+      const summary = el("summary", {
+        text:
+          currentQuality === "minor"
+            ? "How to follow CAGED (minor)"
+            : "How to follow CAGED (major)",
+      });
+      const ol = el("ol", {}, steps.map((step) => el("li", { text: step })));
+      how.replaceChildren(summary, ol);
+      how.open = wasOpen;
+    }
+
+    function renderLegend() {
+      const legend = currentLegend();
+      document.getElementById("legend").replaceChildren(
+        el("span", {}, [el("i", { className: "dot root" }), " Root"]),
+        el("span", {}, [el("i", { className: "dot chord" }), ` ${legend.chord}`]),
+        el("span", {}, [el("i", { className: "dot pent" }), ` ${legend.pent}`]),
+        el("span", {
+          style: "color:var(--muted)",
+          text: "Open notes sit left of the nut — frets start at 1",
+        })
+      );
+    }
+
+    function renderFooter() {
+      const legend = currentLegend();
+      document.getElementById("footer").replaceChildren(
+        document.createTextNode(
+          `Shapes follow standard movable CAGED forms (roots on strings 6, 5, or 4). ${
+            currentQuality === "minor" ? "Minor" : "Major"
+          } pentatonic = ${legend.pentFormula}. Regenerate with `
+        ),
+        el("code", { text: "node scripts/generate-caged.mjs" }),
+        document.createTextNode(".")
+      );
+    }
+
+    function renderTabs() {
+      document.getElementById("qualityTabs").replaceChildren(
+        ...data.meta.qualities.map((q) =>
+          el("button", {
+            type: "button",
+            className: q === currentQuality ? "active" : "",
+            text: q === "minor" ? "Minor" : "Major",
+            onclick: () => {
+              currentQuality = q;
+              render();
+            },
+          })
+        )
+      );
+
+      document.getElementById("keyTabs").replaceChildren(
+        ...data.meta.keys.map((k) =>
+          el("button", {
+            type: "button",
+            className: k === currentKey ? "active" : "",
+            "data-key": k,
+            text: `${k} ${currentQuality}`,
+            onclick: () => {
+              currentKey = k;
+              render();
+            },
+          })
+        )
+      );
+
+      document.querySelectorAll(".mode-tabs button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+        btn.onclick = () => {
+          mode = btn.dataset.mode;
+          applyFretboardMode();
+          document.querySelectorAll(".mode-tabs button").forEach((b) => {
+            b.classList.toggle("active", b.dataset.mode === mode);
+          });
+        };
+      });
+    }
+
+    function applyFretboardMode() {
+      document.querySelectorAll("svg.fb").forEach((svg) => {
+        svg.setAttribute("data-mode", mode);
+        svg.setAttribute(
+          "aria-label",
+          mode === "pent" ? "chord with pentatonic overlay" : "chord tones"
+        );
+      });
+    }
+
+    function applyDiagramScale() {
+      document.querySelectorAll("svg.fb").forEach((svg) => {
+        const base = Number(svg.dataset.baseWidth || 320);
+        const px = Math.round(base * diagramScale);
+        svg.setAttribute("width", String(px));
+        svg.style.width = `${px}px`;
+      });
+      const label = document.getElementById("diagramScaleValue");
+      if (label) label.textContent = `${Math.round(diagramScale * 100)}%`;
+      const slider = document.getElementById("diagramScale");
+      if (slider) slider.value = String(Math.round(diagramScale * 100));
+    }
+
+    function bindDiagramScale() {
+      const slider = document.getElementById("diagramScale");
+      if (!slider || slider.dataset.bound === "1") return;
+      slider.dataset.bound = "1";
+      const sync = () => {
+        diagramScale = Number(slider.value) / 100;
+        applyDiagramScale();
+      };
+      slider.addEventListener("input", sync);
+      slider.addEventListener("change", sync);
+    }
+
+    /** Flat diagram colors — no glow. */
+    function noteStyle(note) {
+      if (note.isRoot) {
+        return { fill: "#2b2118", stroke: "#1a1410", label: "#f4ebe0" };
+      }
+      if (note.inChordShape || note.isChordTone) {
+        return { fill: "#efe4d4", stroke: "#3a2d22", label: "#2b2118" };
+      }
+      return { fill: "#d5e0cf", stroke: "#4a5a45", label: "#243024" };
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function noteMidi(note) {
+      return OPEN_MIDI[note.stringIndex] + note.fret;
+    }
+
+    function stopChord() {
+      const now = audioCtx ? audioCtx.currentTime : 0;
+      for (const node of activeNodes) {
+        try {
+          node.gain.cancelScheduledValues(now);
+          node.gain.setValueAtTime(node.gain.value, now);
+          node.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+          node.stopAt = now + 0.05;
+        } catch (_) {
+          /* already stopped */
+        }
+      }
+      activeNodes = [];
+      if (playingButton) {
+        playingButton.classList.remove("playing");
+        playingButton = null;
+      }
+    }
+
+    /** Soft plucked tone — enough to recognize the chord voicing. */
+    function playTone(freq, when, duration = 1.35) {
+      const ctx = ensureAudio();
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, when);
+      master.gain.exponentialRampToValueAtTime(0.22, when + 0.012);
+      master.gain.exponentialRampToValueAtTime(0.08, when + 0.18);
+      master.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1800, when);
+      filter.frequency.exponentialRampToValueAtTime(650, when + duration);
+      filter.Q.value = 0.7;
+
+      const freqs = [freq, freq * 2.002, freq * 3.01];
+      const gains = [1, 0.28, 0.1];
+      const types = ["triangle", "sine", "sine"];
+      const oscs = [];
+
+      for (let i = 0; i < freqs.length; i++) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = types[i];
+        osc.frequency.setValueAtTime(freqs[i], when);
+        g.gain.value = gains[i];
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(when);
+        osc.stop(when + duration + 0.05);
+        oscs.push(osc);
+      }
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+      activeNodes.push({
+        gain: master.gain,
+        stopAt: when + duration,
+      });
+      return oscs;
+    }
+
+    function playChord(shape, button) {
+      stopChord();
+      const ctx = ensureAudio();
+      const now = ctx.currentTime + 0.02;
+
+      // Low → high string strum (guitar low E first)
+      const tones = [...shape.chord].sort(
+        (a, b) => a.stringIndex - b.stringIndex || a.fret - b.fret
+      );
+      // Deduplicate same pitch (unison frets)
+      const seen = new Set();
+      const unique = [];
+      for (const n of tones) {
+        const m = noteMidi(n);
+        if (seen.has(m)) continue;
+        seen.add(m);
+        unique.push(n);
+      }
+
+      const strumMs = 0.045;
+      unique.forEach((n, i) => {
+        playTone(midiToFreq(noteMidi(n)), now + i * strumMs);
+      });
+
+      if (button) {
+        playingButton = button;
+        button.classList.add("playing");
+        const totalMs = (unique.length * strumMs + 1.4) * 1000;
+        setTimeout(() => {
+          if (playingButton === button) {
+            button.classList.remove("playing");
+            playingButton = null;
+          }
+        }, totalMs);
+      }
+    }
+
+    /** Stable window from chord + pentatonic so mode toggle only shows/hides notes. */
+    function shapeWindow(shape) {
+      const all = [...shape.chord, ...shape.pentatonic];
+      const hasOpen = all.some((n) => n.fret === 0);
+      const fretted = all.map((n) => n.fret).filter((f) => f > 0);
+      const minFretted = fretted.length ? Math.min(...fretted) : 1;
+      const maxFretted = fretted.length ? Math.max(...fretted) : 4;
+
+      // Real frets only — never a "0" column. Open notes use the nut gutter.
+      let firstFret = hasOpen ? 1 : minFretted;
+      let lastFret = Math.max(maxFretted, firstFret + 3);
+      if (hasOpen) lastFret = Math.max(lastFret, maxFretted, 4);
+
+      return { hasOpen, firstFret, lastFret, all };
+    }
+
+    function drawFretboard(shape) {
+      const { hasOpen, firstFret, lastFret } = shapeWindow(shape);
+      const chordKeys = new Set(
+        shape.chord.map((n) => `${n.stringIndex}:${n.fret}`)
+      );
+      const pentExtra = shape.pentatonic.filter(
+        (n) => !chordKeys.has(`${n.stringIndex}:${n.fret}`)
+      );
+
+      const uid = `fb-${shape.id}-${shape.rootFret}-${Math.random().toString(36).slice(2, 7)}`;
+      const labelW = 22;
+      const openGutter = hasOpen ? 24 : 0;
+      const left = labelW + openGutter;
+      const top = 14;
+      const rowH = 17;
+      const colW = 26;
+      const labelStrip = 18;
+      const boardBottom = top + 5 * rowH;
+      const boardH = boardBottom + labelStrip + 8;
+      const boardW = (lastFret - firstFret + 1) * colW;
+      const width = left + boardW + 12;
+      const height = boardH;
+
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      const baseWidth = Math.min(width, 520);
+      const scaledWidth = Math.round(baseWidth * diagramScale);
+      svg.setAttribute("class", "fb");
+      svg.setAttribute("data-mode", mode);
+      svg.setAttribute("data-base-width", String(baseWidth));
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("width", String(scaledWidth));
+      svg.style.width = `${scaledWidth}px`;
+      svg.setAttribute("role", "img");
+
+      const add = (name, attrs, parent = svg) => {
+        const n = document.createElementNS(ns, name);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        parent.appendChild(n);
+        return n;
+      };
+
+      const defs = add("defs", {});
+      const woodId = `${uid}-wood`;
+      const grainId = `${uid}-grain`;
+      const wood = add(
+        "linearGradient",
+        { id: woodId, x1: "0", y1: "0", x2: "0.15", y2: "1" },
+        defs
+      );
+      add("stop", { offset: "0%", "stop-color": "#b08a5a" }, wood);
+      add("stop", { offset: "40%", "stop-color": "#8f6a42" }, wood);
+      add("stop", { offset: "100%", "stop-color": "#6e4e2e" }, wood);
+
+      const grain = add(
+        "pattern",
+        { id: grainId, width: "28", height: "28", patternUnits: "userSpaceOnUse" },
+        defs
+      );
+      add("path", {
+        d: "M0 6 Q7 4 14 7 T28 6 M0 16 Q8 18 14 15 T28 17 M0 24 Q6 22 14 25 T28 23",
+        fill: "none",
+        stroke: "rgba(60,35,15,0.14)",
+        "stroke-width": "1",
+      }, grain);
+
+      const stringY = (stringIndex) => top + stringIndex * rowH;
+      const fretCenterX = (fret) => left + (fret - firstFret) * colW + colW / 2;
+      const noteX = (note) =>
+        note.fret === 0
+          ? labelW + openGutter / 2
+          : fretCenterX(note.fret);
+
+      // Full wood plate includes fret-number strip
+      add("rect", {
+        x: 0,
+        y: 0,
+        width,
+        height: boardH,
+        rx: 10,
+        fill: `url(#${woodId})`,
+      });
+      add("rect", {
+        x: 0,
+        y: 0,
+        width,
+        height: boardH,
+        rx: 10,
+        fill: `url(#${grainId})`,
+      });
+      // Soft top highlight (subtle, not glossy plastic)
+      add("rect", {
+        x: 0,
+        y: 0,
+        width,
+        height: boardH * 0.35,
+        rx: 10,
+        fill: "rgba(255,245,230,0.12)",
+      });
+
+      for (let s = 0; s < 6; s++) {
+        const y = stringY(s);
+        const sw = 0.7 + s * 0.12;
+        add("line", {
+          x1: left,
+          y1: y,
+          x2: left + boardW,
+          y2: y,
+          stroke: "rgba(245,230,200,0.55)",
+          "stroke-width": sw,
+        });
+        add("text", {
+          x: 6,
+          y: y + 3.5,
+          fill: "rgba(245,230,200,0.75)",
+          "font-size": "9",
+          "font-family": "Poppins, sans-serif",
+          "font-weight": "600",
+        }).textContent = STRING_NAMES[s];
+      }
+
+      add("line", {
+        x1: left,
+        y1: top - 2,
+        x2: left,
+        y2: boardBottom + 2,
+        stroke: hasOpen ? "#f0e2cc" : "#d2b48c",
+        "stroke-width": hasOpen ? 4 : 1.25,
+        "stroke-linecap": "round",
+      });
+
+      for (let fret = firstFret; fret <= lastFret; fret++) {
+        const x = left + (fret - firstFret + 1) * colW;
+        add("line", {
+          x1: x,
+          y1: top - 1,
+          x2: x,
+          y2: boardBottom + 1,
+          stroke: "rgba(230,205,165,0.75)",
+          "stroke-width": "1.15",
+        });
+      }
+
+      for (const mark of [3, 5, 7, 9, 12, 15]) {
+        if (mark < firstFret || mark > lastFret) continue;
+        add("circle", {
+          cx: fretCenterX(mark),
+          cy: top + 2.5 * rowH,
+          r: mark === 12 ? 2.6 : 2,
+          fill: "rgba(40,25,12,0.28)",
+        });
+      }
+
+      // Fret numbers stay on the wood
+      for (let fret = firstFret; fret <= lastFret; fret++) {
+        add("text", {
+          x: fretCenterX(fret),
+          y: boardBottom + 13,
+          fill: "rgba(245,230,200,0.8)",
+          "font-size": "9",
+          "font-weight": "600",
+          "text-anchor": "middle",
+          "font-family": "Poppins, sans-serif",
+        }).textContent = String(fret);
+      }
+      if (hasOpen) {
+        add("text", {
+          x: labelW + openGutter / 2,
+          y: boardBottom + 13,
+          fill: "rgba(245,230,200,0.8)",
+          "font-size": "8",
+          "font-weight": "600",
+          "text-anchor": "middle",
+          "font-family": "Poppins, sans-serif",
+        }).textContent = "open";
+      }
+
+      const drawNote = (note, parent) => {
+        const cx = noteX(note);
+        if (note.fret > 0 && (note.fret < firstFret || note.fret > lastFret)) return;
+        const cy = stringY(note.stringIndex);
+        const style = noteStyle(note);
+        const g = add("g", { class: "note-dot" }, parent);
+        add("circle", {
+          cx,
+          cy,
+          r: 7,
+          fill: style.fill,
+          stroke: style.stroke,
+          "stroke-width": "1.25",
+        }, g);
+        add("text", {
+          x: cx,
+          y: cy + 3,
+          fill: style.label,
+          "font-size": "8.5",
+          "font-weight": "700",
+          "text-anchor": "middle",
+          "font-family": "Poppins, sans-serif",
+        }, g).textContent = note.degree === "R" ? "R" : note.degree;
+      };
+
+      const chordLayer = add("g", { class: "chord-layer" });
+      for (const note of shape.chord) drawNote(note, chordLayer);
+
+      const pentLayer = add("g", { class: "pent-layer" });
+      for (const note of pentExtra) drawNote(note, pentLayer);
+
+      return svg;
+    }
+
+    function fretRangeLabel(shape) {
+      const { hasOpen, firstFret, lastFret } = shapeWindow(shape);
+      const frets =
+        firstFret === lastFret
+          ? `fret ${firstFret}`
+          : `frets ${firstFret}–${lastFret}`;
+      return hasOpen ? `open + ${frets}` : frets;
+    }
+
+    function renderKeyMeta(keyData) {
+      const pentLabel =
+        currentQuality === "minor" ? "Minor pentatonic: " : "Major pentatonic: ";
+      const scale = el("div", {}, [
+        el("strong", { text: "Scale: " }),
+        el("span", { className: "chips" }, keyData.scale.map((n) => el("span", { className: "chip", text: n }))),
+      ]);
+      const pent = el("div", {}, [
+        el("strong", { text: pentLabel }),
+        el("span", { className: "chips" }, keyData.pentatonic.map((n) => el("span", { className: "chip", text: n }))),
+      ]);
+      const order = el("div", {}, [
+        el("strong", { text: "Neck order (low → high): " }),
+        document.createTextNode(keyData.neckOrder.join(" → ")),
+      ]);
+      document.getElementById("keyMeta").replaceChildren(scale, pent, order);
+    }
+
+    function renderShapes(keyData) {
+      const root = document.getElementById("shapes");
+      root.replaceChildren(
+        ...keyData.shapesInNeckOrder.map((shape, index) => {
+          const playBtn = el(
+            "button",
+            {
+              type: "button",
+              className: "play-btn",
+              title: `Play ${keyData.label} ${shape.name} chord`,
+              "aria-label": `Play ${keyData.label} ${shape.name} chord`,
+            },
+            [el("span", { className: "icon", text: "▶" })]
+          );
+          playBtn.addEventListener("click", () => playChord(shape, playBtn));
+
+          const head = el("div", { className: "card-head" }, [
+            el("div", { className: "card-title-row" }, [
+              el("div", { className: "shape-badge", text: shape.id }),
+              el("div", {}, [
+                el("h3", {}, [
+                  el("em", { text: shape.name }),
+                  document.createTextNode(` · ${keyData.label}`),
+                ]),
+                el("p", { className: "desc", text: shape.description }),
+              ]),
+            ]),
+            el("div", { className: "card-actions" }, [
+              playBtn,
+              el("span", { className: "play-label", text: "Play chord" }),
+              el("div", {
+                className: "meta-line",
+                text: `Root: string ${shape.rootStringNumber}${shape.rootFret === 0 ? " (open)" : `, fret ${shape.rootFret}`} · ${fretRangeLabel(shape)}`,
+              }),
+            ]),
+          ]);
+          const board = el("div", { className: "fretboard" }, [drawFretboard(shape)]);
+          return el("article", { className: `card tone-${index % 5}` }, [head, board]);
+        })
+      );
+    }
+
+    function render() {
+      stopChord();
+      renderTabs();
+      renderHow();
+      renderLegend();
+      renderFooter();
+      const keyData = currentKeyData();
+      renderKeyMeta(keyData);
+      renderShapes(keyData);
+      applyDiagramScale();
+    }
+
+    bindDiagramScale();
+    render();
+  </script>
+</body>
+</html>
