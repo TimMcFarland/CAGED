@@ -1,18 +1,22 @@
 # CAGED Guitar Course
 
-Interactive reference for the **CAGED method** on guitar — major and minor keys, chord shapes, pentatonic overlays, and playable voicings.
+Interactive reference for the **CAGED method** on guitar — major and minor keys, chord shapes, pentatonic overlays, and playable notes.
 
-Open `index.html` in a browser (or serve the folder locally) to explore the course.
+**Live site:** [https://timmcfarland.github.io/CAGED/](https://timmcfarland.github.io/CAGED/)
 
 ## What’s included
 
 - **Keys:** C, A, G, E, D — major and minor
 - **Shapes:** all five CAGED forms per key, listed in neck order
 - **Views:** chord tones only, or chord + pentatonic overlay (seamless toggle)
-- **Audio:** play each shape’s chord voicing (Web Audio strum)
+- **Audio:**
+  - **Play chord** — strums the full voicing (Web Audio)
+  - **Tap any note** — isolate a single pitch on the diagram (chord tones and pentatonic notes)
 - **Diagram size:** global slider (70%–200%)
 
 ## Quick start
+
+Use the [live site](https://timmcfarland.github.io/CAGED/), or run locally:
 
 ```bash
 # From this folder

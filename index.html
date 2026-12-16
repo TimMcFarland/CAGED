@@ -403,6 +403,29 @@
       opacity: 1;
       pointer-events: auto;
     }
+    svg.fb .note-dot {
+      cursor: pointer;
+      outline: none;
+    }
+    svg.fb .note-dot text {
+      pointer-events: none;
+      user-select: none;
+    }
+    svg.fb .note-dot .note-face {
+      transition: filter 0.12s ease, stroke-width 0.12s ease;
+    }
+    svg.fb .note-dot:hover .note-face,
+    svg.fb .note-dot:focus-visible .note-face {
+      filter: brightness(1.1);
+      stroke-width: 1.85;
+    }
+    svg.fb .note-dot:active .note-face {
+      filter: brightness(0.92);
+    }
+    svg.fb .note-dot.playing .note-face {
+      filter: brightness(1.14);
+      stroke-width: 2;
+    }
 
     footer {
       margin-top: 2rem;
@@ -558,7 +581,7 @@
         el("span", {}, [el("i", { className: "dot pent" }), ` ${legend.pent}`]),
         el("span", {
           style: "color:var(--muted)",
-          text: "Open notes sit left of the nut — frets start at 1",
+          text: "Tap a note to hear it · Open notes sit left of the nut — frets start at 1",
         })
       );
     }
@@ -623,7 +646,9 @@
         svg.setAttribute("data-mode", mode);
         svg.setAttribute(
           "aria-label",
-          mode === "pent" ? "chord with pentatonic overlay" : "chord tones"
+          mode === "pent"
+            ? "Fretboard: chord with pentatonic overlay. Tap a note to hear it."
+            : "Fretboard: chord tones. Tap a note to hear it."
         );
       });
     }
@@ -697,6 +722,7 @@
         playingButton.classList.remove("playing");
         playingButton = null;
       }
+      clearPlayingNotes();
     }
 
     /** Soft plucked tone — enough to recognize the chord voicing. */
@@ -739,6 +765,26 @@
         stopAt: when + duration,
       });
       return oscs;
+    }
+
+    function clearPlayingNotes() {
+      document.querySelectorAll("svg.fb .note-dot.playing").forEach((node) => {
+        node.classList.remove("playing");
+      });
+    }
+
+    /** Isolate a single fretted (or open) note on the diagram. */
+    function playNote(note, noteEl) {
+      stopChord();
+      const ctx = ensureAudio();
+      const now = ctx.currentTime + 0.02;
+      playTone(midiToFreq(noteMidi(note)), now, 1.15);
+      if (noteEl) {
+        noteEl.classList.add("playing");
+        setTimeout(() => {
+          noteEl.classList.remove("playing");
+        }, 1100);
+      }
     }
 
     function playChord(shape, button) {
@@ -827,7 +873,13 @@
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       svg.setAttribute("width", String(scaledWidth));
       svg.style.width = `${scaledWidth}px`;
-      svg.setAttribute("role", "img");
+      svg.setAttribute("role", "group");
+      svg.setAttribute(
+        "aria-label",
+        mode === "pent"
+          ? "Fretboard: chord with pentatonic overlay. Tap a note to hear it."
+          : "Fretboard: chord tones. Tap a note to hear it."
+      );
 
       const add = (name, attrs, parent = svg) => {
         const n = document.createElementNS(ns, name);
@@ -976,8 +1028,28 @@
         if (note.fret > 0 && (note.fret < firstFret || note.fret > lastFret)) return;
         const cy = stringY(note.stringIndex);
         const style = noteStyle(note);
+        const degreeLabel = note.degree === "R" ? "R" : note.degree;
+        const pitchLabel = note.note || degreeLabel;
+        const fretLabel =
+          note.fret === 0 ? "open" : `fret ${note.fret}`;
         const g = add("g", { class: "note-dot" }, parent);
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("focusable", "true");
+        g.setAttribute(
+          "aria-label",
+          `Play ${pitchLabel} (${degreeLabel}) on string ${STRING_NAMES[note.stringIndex]}, ${fretLabel}`
+        );
+        // Larger invisible target for reliable tap / click
         add("circle", {
+          class: "note-hit",
+          cx,
+          cy,
+          r: 14,
+          fill: "transparent",
+        }, g);
+        add("circle", {
+          class: "note-face",
           cx,
           cy,
           r: 7,
@@ -993,7 +1065,20 @@
           "font-weight": "700",
           "text-anchor": "middle",
           "font-family": "Poppins, sans-serif",
-        }, g).textContent = note.degree === "R" ? "R" : note.degree;
+        }, g).textContent = degreeLabel;
+
+        const trigger = (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          playNote(note, g);
+        };
+        g.addEventListener("click", trigger);
+        g.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            playNote(note, g);
+          }
+        });
       };
 
       const chordLayer = add("g", { class: "chord-layer" });
