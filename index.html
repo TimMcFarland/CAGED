@@ -238,6 +238,51 @@
     }
     .beat-dot.downbeat.on { background: var(--black); }
 
+    .metro-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .metro-toggle input {
+      appearance: none;
+      width: 2.4rem;
+      height: 1.3rem;
+      border-radius: 999px;
+      background: #d8dade;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s var(--ease);
+      flex: 0 0 auto;
+    }
+    .metro-toggle input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(1.3rem - 4px);
+      height: calc(1.3rem - 4px);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      transition: transform 0.2s var(--ease);
+    }
+    .metro-toggle input:checked {
+      background: var(--black);
+    }
+    .metro-toggle input:checked::after {
+      transform: translateX(1.1rem);
+    }
+    .metro-toggle input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     @media (max-width: 520px) {
       .progression-chords { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -748,6 +793,10 @@
               <span class="beat-dot" data-beat="2"></span>
               <span class="beat-dot" data-beat="3"></span>
             </div>
+            <label class="metro-toggle" for="metronomeToggle">
+              <input type="checkbox" id="metronomeToggle" checked />
+              Metronome
+            </label>
           </div>
           <p class="practice-hint" id="practiceHint"></p>
         </div>
@@ -774,6 +823,7 @@
     /** Minor only: natural = i–iv–v, jam = i–iv–V */
     let minorVariant = "natural";
     let practiceTempo = 90;
+    let metronomeOn = true;
     let practicePlaying = false;
     let practiceChordIndex = 0;
     let practiceBeat = 0;
@@ -1652,7 +1702,7 @@
       const isDownbeat = practiceBeat === 0;
       const barDuration = secPerBeat * 4;
 
-      playClick(when, isDownbeat);
+      if (metronomeOn) playClick(when, isDownbeat);
       if (isDownbeat) {
         playPadChord(chord.midis, when, barDuration * 0.92);
         playBass(midiToFreq(chord.rootMidi), when, secPerBeat * 1.6);
@@ -1794,6 +1844,10 @@
       tempo.addEventListener("input", () => {
         practiceTempo = Number(tempo.value);
         document.getElementById("practiceTempoValue").textContent = `${practiceTempo} BPM`;
+      });
+      const metro = document.getElementById("metronomeToggle");
+      metro.addEventListener("change", () => {
+        metronomeOn = metro.checked;
       });
     }
 
