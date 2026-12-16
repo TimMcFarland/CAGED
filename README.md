@@ -6,12 +6,14 @@ Interactive reference for the **CAGED method** on guitar — major and minor key
 
 ## What’s included
 
+- **Tabs:** Review (shape reference) and Practice (I–IV–V jam)
 - **Keys:** C, A, G, E, D — major and minor
 - **Shapes:** all five CAGED forms per key, listed in neck order
 - **Views:** chord tones only, or chord + pentatonic overlay (seamless toggle)
 - **Audio:**
   - **Play chord** — strums the full voicing (Web Audio)
   - **Tap any note** — isolate a single pitch on the diagram (chord tones and pentatonic notes)
+  - **Practice backing track** — synthesized I–IV–V loop (tempo 60–140 BPM); minor supports natural `i–iv–v` and jam `i–iv–V`
 - **Diagram size:** global slider (70%–200%)
 
 ## Quick start

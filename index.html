@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CAGED Method — Major & Minor Reference</title>
+  <title>CAGED Method — Review & Practice</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -74,6 +74,172 @@
 
     .wrap {
       padding: 1.35rem 1.25rem 2.75rem;
+    }
+
+    /* App tabs */
+    .app-nav {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      margin: 0 0 1.1rem;
+      background: #eceef2;
+      border-radius: var(--radius-pill);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .app-nav button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.15rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .app-nav button:hover { color: var(--ink); }
+    .app-nav button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .panel[hidden],
+    .mode-tabs[hidden] { display: none !important; }
+
+    /* Practice */
+    .practice-hero h1 {
+      max-width: 16ch;
+    }
+    .practice-board {
+      display: grid;
+      gap: 1rem;
+      margin: 0.25rem 0 1.25rem;
+    }
+    .progression-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .progression-label {
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      margin-bottom: 0.65rem;
+    }
+    .progression-chords {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .prog-chord {
+      border-radius: var(--radius-sm);
+      background: #f1f2f4;
+      padding: 0.85rem 0.5rem;
+      text-align: center;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .prog-chord .roman {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .prog-chord .name {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .prog-chord.active {
+      background: var(--black);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+    }
+    .prog-chord.active .roman,
+    .prog-chord.active .name { color: #fff; }
+
+    .practice-transport {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .transport-btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.65rem 1.25rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--black);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.16);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+      min-width: 7.5rem;
+    }
+    .transport-btn:hover { transform: translateY(-1px); }
+    .transport-btn.playing { background: var(--accent); }
+    .tempo-control {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 180px;
+    }
+    .tempo-control input[type="range"] {
+      flex: 1;
+      accent-color: var(--black);
+      cursor: pointer;
+    }
+    .tempo-value {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 4.5rem;
+    }
+    .practice-hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .practice-hint strong { color: var(--ink); font-weight: 650; }
+    .beat-meter {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .beat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d8dade;
+      transition: background 0.08s ease, transform 0.08s ease;
+    }
+    .beat-dot.on {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+    .beat-dot.downbeat.on { background: var(--black); }
+
+    @media (max-width: 520px) {
+      .progression-chords { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* Hero */
@@ -471,45 +637,126 @@
 <body>
   <div class="app-shell">
   <div class="wrap">
-    <header class="hero">
-      <div class="hero-copy">
-        <h1>Playing the shapes.</h1>
-        <p>
-          CAGED for <strong>major</strong> and <strong>minor</strong> —
-          hear each voicing, then map the neck in every key.
-        </p>
-      </div>
-      <details class="how" id="how"></details>
-    </header>
+    <nav class="app-nav" role="tablist" aria-label="App sections">
+      <button type="button" id="tabReview" class="active" role="tab" aria-selected="true" data-app-tab="review">Review</button>
+      <button type="button" id="tabPractice" role="tab" aria-selected="false" data-app-tab="practice">Practice</button>
+    </nav>
 
-    <div class="controls">
-      <span class="ctrl-label">Quality</span>
-      <div class="key-tabs" id="qualityTabs" role="tablist" aria-label="Scale quality"></div>
-      <span class="ctrl-label">Key</span>
-      <div class="key-tabs" id="keyTabs" role="tablist" aria-label="Key"></div>
-      <div class="mode-tabs" role="tablist" aria-label="Display mode">
-        <button type="button" data-mode="chord" class="active">Chord shape</button>
-        <button type="button" data-mode="pent">+ Pentatonic</button>
+    <div id="panelReview" class="panel" role="tabpanel" aria-labelledby="tabReview">
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>Playing the shapes.</h1>
+          <p>
+            CAGED for <strong>major</strong> and <strong>minor</strong> —
+            hear each voicing, then map the neck in every key.
+          </p>
+        </div>
+        <details class="how" id="how"></details>
+      </header>
+
+      <div class="controls">
+        <span class="ctrl-label">Quality</span>
+        <div class="key-tabs" id="qualityTabs" role="tablist" aria-label="Scale quality"></div>
+        <span class="ctrl-label">Key</span>
+        <div class="key-tabs" id="keyTabs" role="tablist" aria-label="Key"></div>
+        <div class="mode-tabs" role="tablist" aria-label="Display mode">
+          <button type="button" data-mode="chord" class="active">Chord shape</button>
+          <button type="button" data-mode="pent">+ Pentatonic</button>
+        </div>
+        <div class="scale-control">
+          <span class="ctrl-label">Diagram size</span>
+          <input
+            id="diagramScale"
+            type="range"
+            min="70"
+            max="200"
+            value="100"
+            step="5"
+            aria-label="Diagram size for all chord shapes"
+          />
+          <span class="scale-value" id="diagramScaleValue">100%</span>
+        </div>
       </div>
-      <div class="scale-control">
-        <span class="ctrl-label">Diagram size</span>
-        <input
-          id="diagramScale"
-          type="range"
-          min="70"
-          max="200"
-          value="100"
-          step="5"
-          aria-label="Diagram size for all chord shapes"
-        />
-        <span class="scale-value" id="diagramScaleValue">100%</span>
-      </div>
+
+      <div class="key-meta" id="keyMeta"></div>
+      <div class="legend" id="legend"></div>
+
+      <div class="shapes" id="shapes"></div>
     </div>
 
-    <div class="key-meta" id="keyMeta"></div>
-    <div class="legend" id="legend"></div>
+    <div id="panelPractice" class="panel" role="tabpanel" aria-labelledby="tabPractice" hidden>
+      <header class="hero practice-hero">
+        <div class="hero-copy">
+          <h1>Jam the progression.</h1>
+          <p>
+            Loop a CAGED <strong>I–IV–V</strong> backing track, then solo with
+            the shapes and pentatonic for the key.
+          </p>
+        </div>
+      </header>
 
-    <div class="shapes" id="shapes"></div>
+      <div class="controls">
+        <span class="ctrl-label">Quality</span>
+        <div class="key-tabs" id="practiceQualityTabs" role="tablist" aria-label="Practice scale quality"></div>
+        <span class="ctrl-label">Key</span>
+        <div class="key-tabs" id="practiceKeyTabs" role="tablist" aria-label="Practice key"></div>
+        <div class="mode-tabs" id="minorVariantTabs" role="tablist" aria-label="Minor progression style" hidden>
+          <button type="button" data-variant="natural" class="active">i–iv–v</button>
+          <button type="button" data-variant="jam">i–iv–V</button>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Practice display mode">
+          <button type="button" data-practice-mode="chord" class="active">Chord shape</button>
+          <button type="button" data-practice-mode="pent">+ Pentatonic</button>
+        </div>
+        <div class="scale-control">
+          <span class="ctrl-label">Diagram size</span>
+          <input
+            id="practiceDiagramScale"
+            type="range"
+            min="70"
+            max="200"
+            value="100"
+            step="5"
+            aria-label="Diagram size for practice shapes"
+          />
+          <span class="scale-value" id="practiceDiagramScaleValue">100%</span>
+        </div>
+      </div>
+
+      <div class="practice-board">
+        <div class="progression-card">
+          <div class="progression-label" id="progressionLabel">I – IV – V – I</div>
+          <div class="progression-chords" id="progressionChords" aria-live="polite"></div>
+          <div class="practice-transport">
+            <button type="button" class="transport-btn" id="practicePlayBtn" aria-pressed="false">Play</button>
+            <div class="tempo-control">
+              <span class="ctrl-label">Tempo</span>
+              <input
+                id="practiceTempo"
+                type="range"
+                min="60"
+                max="140"
+                value="90"
+                step="1"
+                aria-label="Backing track tempo"
+              />
+              <span class="tempo-value" id="practiceTempoValue">90 BPM</span>
+            </div>
+            <div class="beat-meter" id="beatMeter" aria-hidden="true">
+              <span class="beat-dot downbeat" data-beat="0"></span>
+              <span class="beat-dot" data-beat="1"></span>
+              <span class="beat-dot" data-beat="2"></span>
+              <span class="beat-dot" data-beat="3"></span>
+            </div>
+          </div>
+          <p class="practice-hint" id="practiceHint"></p>
+        </div>
+      </div>
+
+      <div class="key-meta" id="practiceKeyMeta"></div>
+      <div class="legend" id="practiceLegend"></div>
+      <div class="shapes" id="practiceShapes"></div>
+    </div>
 
     <footer id="footer"></footer>
   </div>
@@ -521,11 +768,28 @@
     let currentQuality = "major";
     let currentKey = "C";
     let mode = "chord";
+    let practiceMode = "chord";
     let diagramScale = 1;
+    let appTab = "review";
+    /** Minor only: natural = i–iv–v, jam = i–iv–V */
+    let minorVariant = "natural";
+    let practiceTempo = 90;
+    let practicePlaying = false;
+    let practiceChordIndex = 0;
+    let practiceBeat = 0;
+    let practiceTimer = null;
+    let practiceNextBeatAt = 0;
+    let practiceActiveNodes = [];
 
     const STRING_NAMES = ["E", "A", "D", "G", "B", "e"];
     /** Open-string MIDI notes: low E2 → high E4 */
     const OPEN_MIDI = [40, 45, 50, 55, 59, 64];
+    const NOTE_PC = {
+      C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5,
+      "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11,
+    };
+    const PC_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const PC_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 
     let audioCtx = null;
     let activeNodes = [];
@@ -599,83 +863,139 @@
       );
     }
 
-    function renderTabs() {
-      document.getElementById("qualityTabs").replaceChildren(
+    function fillQualityTabs(containerId, onChange) {
+      document.getElementById(containerId).replaceChildren(
         ...data.meta.qualities.map((q) =>
           el("button", {
             type: "button",
             className: q === currentQuality ? "active" : "",
             text: q === "minor" ? "Minor" : "Major",
-            onclick: () => {
-              currentQuality = q;
-              render();
-            },
+            onclick: () => onChange(q),
           })
         )
       );
+    }
 
-      document.getElementById("keyTabs").replaceChildren(
+    function fillKeyTabs(containerId, onChange) {
+      document.getElementById(containerId).replaceChildren(
         ...data.meta.keys.map((k) =>
           el("button", {
             type: "button",
             className: k === currentKey ? "active" : "",
             "data-key": k,
             text: `${k} ${currentQuality}`,
-            onclick: () => {
-              currentKey = k;
-              render();
-            },
+            onclick: () => onChange(k),
           })
         )
       );
+    }
 
-      document.querySelectorAll(".mode-tabs button").forEach((btn) => {
+    function renderTabs() {
+      fillQualityTabs("qualityTabs", (q) => {
+        currentQuality = q;
+        stopPractice();
+        render();
+      });
+      fillKeyTabs("keyTabs", (k) => {
+        currentKey = k;
+        stopPractice();
+        render();
+      });
+
+      document.querySelectorAll("#panelReview .mode-tabs button[data-mode]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.mode === mode);
         btn.onclick = () => {
           mode = btn.dataset.mode;
-          applyFretboardMode();
-          document.querySelectorAll(".mode-tabs button").forEach((b) => {
+          applyFretboardMode("#panelReview", mode);
+          document.querySelectorAll("#panelReview .mode-tabs button[data-mode]").forEach((b) => {
             b.classList.toggle("active", b.dataset.mode === mode);
           });
         };
       });
     }
 
-    function applyFretboardMode() {
-      document.querySelectorAll("svg.fb").forEach((svg) => {
-        svg.setAttribute("data-mode", mode);
+    function renderPracticeTabs() {
+      fillQualityTabs("practiceQualityTabs", (q) => {
+        currentQuality = q;
+        restartPracticeIfNeeded();
+        render();
+      });
+      fillKeyTabs("practiceKeyTabs", (k) => {
+        currentKey = k;
+        restartPracticeIfNeeded();
+        render();
+      });
+
+      const variantTabs = document.getElementById("minorVariantTabs");
+      variantTabs.hidden = currentQuality !== "minor";
+      variantTabs.querySelectorAll("button[data-variant]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.variant === minorVariant);
+        btn.onclick = () => {
+          minorVariant = btn.dataset.variant;
+          restartPracticeIfNeeded();
+          renderPractice();
+        };
+      });
+
+      document.querySelectorAll("#panelPractice .mode-tabs button[data-practice-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.practiceMode === practiceMode);
+        btn.onclick = () => {
+          practiceMode = btn.dataset.practiceMode;
+          applyFretboardMode("#panelPractice", practiceMode);
+          document.querySelectorAll("#panelPractice .mode-tabs button[data-practice-mode]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.practiceMode === practiceMode);
+          });
+        };
+      });
+    }
+
+    function applyFretboardMode(scope, displayMode) {
+      const root = scope ? document.querySelector(scope) : document;
+      const activeMode = displayMode || mode;
+      root.querySelectorAll("svg.fb").forEach((svg) => {
+        svg.setAttribute("data-mode", activeMode);
         svg.setAttribute(
           "aria-label",
-          mode === "pent"
+          activeMode === "pent"
             ? "Fretboard: chord with pentatonic overlay. Tap a note to hear it."
             : "Fretboard: chord tones. Tap a note to hear it."
         );
       });
     }
 
-    function applyDiagramScale() {
-      document.querySelectorAll("svg.fb").forEach((svg) => {
+    function applyDiagramScale(scope) {
+      const pct = Math.round(diagramScale * 100);
+      const reviewLabel = document.getElementById("diagramScaleValue");
+      const practiceLabel = document.getElementById("practiceDiagramScaleValue");
+      if (reviewLabel) reviewLabel.textContent = `${pct}%`;
+      if (practiceLabel) practiceLabel.textContent = `${pct}%`;
+      const reviewSlider = document.getElementById("diagramScale");
+      const practiceSlider = document.getElementById("practiceDiagramScale");
+      if (reviewSlider) reviewSlider.value = String(pct);
+      if (practiceSlider) practiceSlider.value = String(pct);
+
+      const root = scope ? document.querySelector(scope) : document;
+      root.querySelectorAll("svg.fb").forEach((svg) => {
         const base = Number(svg.dataset.baseWidth || 320);
         const px = Math.round(base * diagramScale);
         svg.setAttribute("width", String(px));
         svg.style.width = `${px}px`;
       });
-      const label = document.getElementById("diagramScaleValue");
-      if (label) label.textContent = `${Math.round(diagramScale * 100)}%`;
-      const slider = document.getElementById("diagramScale");
-      if (slider) slider.value = String(Math.round(diagramScale * 100));
     }
 
     function bindDiagramScale() {
-      const slider = document.getElementById("diagramScale");
-      if (!slider || slider.dataset.bound === "1") return;
-      slider.dataset.bound = "1";
-      const sync = () => {
-        diagramScale = Number(slider.value) / 100;
-        applyDiagramScale();
+      const bind = (slider) => {
+        if (!slider || slider.dataset.bound === "1") return;
+        slider.dataset.bound = "1";
+        const sync = () => {
+          diagramScale = Number(slider.value) / 100;
+          applyDiagramScale();
+        };
+        slider.addEventListener("input", sync);
+        slider.addEventListener("change", sync);
       };
-      slider.addEventListener("input", sync);
-      slider.addEventListener("change", sync);
+      bind(document.getElementById("diagramScale"));
+      bind(document.getElementById("practiceDiagramScale"));
     }
 
     /** Flat diagram colors — no glow. */
@@ -840,7 +1160,7 @@
       return { hasOpen, firstFret, lastFret, all };
     }
 
-    function drawFretboard(shape) {
+    function drawFretboard(shape, displayMode = mode) {
       const { hasOpen, firstFret, lastFret } = shapeWindow(shape);
       const chordKeys = new Set(
         shape.chord.map((n) => `${n.stringIndex}:${n.fret}`)
@@ -868,7 +1188,7 @@
       const baseWidth = Math.min(width, 520);
       const scaledWidth = Math.round(baseWidth * diagramScale);
       svg.setAttribute("class", "fb");
-      svg.setAttribute("data-mode", mode);
+      svg.setAttribute("data-mode", displayMode);
       svg.setAttribute("data-base-width", String(baseWidth));
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       svg.setAttribute("width", String(scaledWidth));
@@ -876,7 +1196,7 @@
       svg.setAttribute("role", "group");
       svg.setAttribute(
         "aria-label",
-        mode === "pent"
+        displayMode === "pent"
           ? "Fretboard: chord with pentatonic overlay. Tap a note to hear it."
           : "Fretboard: chord tones. Tap a note to hear it."
       );
@@ -1099,26 +1419,31 @@
       return hasOpen ? `open + ${frets}` : frets;
     }
 
-    function renderKeyMeta(keyData) {
+    function buildKeyMetaNodes(keyData) {
       const pentLabel =
         currentQuality === "minor" ? "Minor pentatonic: " : "Major pentatonic: ";
-      const scale = el("div", {}, [
-        el("strong", { text: "Scale: " }),
-        el("span", { className: "chips" }, keyData.scale.map((n) => el("span", { className: "chip", text: n }))),
-      ]);
-      const pent = el("div", {}, [
-        el("strong", { text: pentLabel }),
-        el("span", { className: "chips" }, keyData.pentatonic.map((n) => el("span", { className: "chip", text: n }))),
-      ]);
-      const order = el("div", {}, [
-        el("strong", { text: "Neck order (low → high): " }),
-        document.createTextNode(keyData.neckOrder.join(" → ")),
-      ]);
-      document.getElementById("keyMeta").replaceChildren(scale, pent, order);
+      return [
+        el("div", {}, [
+          el("strong", { text: "Scale: " }),
+          el("span", { className: "chips" }, keyData.scale.map((n) => el("span", { className: "chip", text: n }))),
+        ]),
+        el("div", {}, [
+          el("strong", { text: pentLabel }),
+          el("span", { className: "chips" }, keyData.pentatonic.map((n) => el("span", { className: "chip", text: n }))),
+        ]),
+        el("div", {}, [
+          el("strong", { text: "Neck order (low → high): " }),
+          document.createTextNode(keyData.neckOrder.join(" → ")),
+        ]),
+      ];
     }
 
-    function renderShapes(keyData) {
-      const root = document.getElementById("shapes");
+    function renderKeyMeta(keyData) {
+      document.getElementById("keyMeta").replaceChildren(...buildKeyMetaNodes(keyData));
+    }
+
+    function renderShapes(keyData, containerId = "shapes", displayMode = mode) {
+      const root = document.getElementById(containerId);
       root.replaceChildren(
         ...keyData.shapesInNeckOrder.map((shape, index) => {
           const playBtn = el(
@@ -1153,10 +1478,323 @@
               }),
             ]),
           ]);
-          const board = el("div", { className: "fretboard" }, [drawFretboard(shape)]);
+          const board = el("div", { className: "fretboard" }, [drawFretboard(shape, displayMode)]);
           return el("article", { className: `card tone-${index % 5}` }, [head, board]);
         })
       );
+    }
+
+    function preferFlatsForKey(keyData) {
+      return keyData.scale.some((n) => n.includes("b"));
+    }
+
+    function pcName(pc, preferFlats) {
+      const n = ((pc % 12) + 12) % 12;
+      return preferFlats ? PC_FLAT[n] : PC_SHARP[n];
+    }
+
+    function chordLabel(rootName, quality) {
+      return quality === "minor" ? `${rootName}m` : rootName;
+    }
+
+    /** I–IV–V (or i–iv–v / i–iv–V) for the selected CAGED key. */
+    function buildProgression() {
+      const keyData = currentKeyData();
+      const rootPc = NOTE_PC[currentKey];
+      const flats = preferFlatsForKey(keyData);
+      const major = currentQuality === "major";
+      const jamV = !major && minorVariant === "jam";
+
+      const degrees = [
+        { roman: major ? "I" : "i", offset: 0, quality: major ? "major" : "minor" },
+        { roman: major ? "IV" : "iv", offset: 5, quality: major ? "major" : "minor" },
+        {
+          roman: major || jamV ? "V" : "v",
+          offset: 7,
+          quality: major || jamV ? "major" : "minor",
+        },
+        { roman: major ? "I" : "i", offset: 0, quality: major ? "major" : "minor" },
+      ];
+
+      return degrees.map((d) => {
+        const root = pcName(rootPc + d.offset, flats);
+        const third = d.quality === "minor" ? 3 : 4;
+        const pc = (rootPc + d.offset) % 12;
+        let rootMidi = 36 + pc;
+        if (rootMidi < 40) rootMidi += 12;
+        const midis = [
+          rootMidi,
+          48 + pc,
+          48 + ((pc + third) % 12),
+          48 + ((pc + 7) % 12),
+          60 + pc,
+        ];
+        const voicing = midis
+          .map((m) => (m < 40 ? m + 12 : m > 67 ? m - 12 : m))
+          .filter((m, i, arr) => arr.indexOf(m) === i)
+          .sort((a, b) => a - b);
+
+        return {
+          roman: d.roman,
+          name: chordLabel(root, d.quality),
+          quality: d.quality,
+          rootMidi,
+          midis: voicing,
+        };
+      });
+    }
+
+    function stopPracticeAudio() {
+      const now = audioCtx ? audioCtx.currentTime : 0;
+      for (const node of practiceActiveNodes) {
+        try {
+          node.gain.cancelScheduledValues(now);
+          node.gain.setValueAtTime(node.gain.value, now);
+          node.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+        } catch (_) {
+          /* already stopped */
+        }
+      }
+      practiceActiveNodes = [];
+    }
+
+    function stopPractice() {
+      practicePlaying = false;
+      if (practiceTimer) {
+        clearTimeout(practiceTimer);
+        practiceTimer = null;
+      }
+      stopPracticeAudio();
+      practiceChordIndex = 0;
+      practiceBeat = 0;
+      updatePracticeTransportUI();
+      updateProgressionHighlight();
+      updateBeatMeter();
+    }
+
+    function restartPracticeIfNeeded() {
+      const wasPlaying = practicePlaying;
+      stopPractice();
+      if (wasPlaying) startPractice();
+    }
+
+    function playClick(when, accent) {
+      const ctx = ensureAudio();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(accent ? 1200 : 900, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(accent ? 0.04 : 0.02, when + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.04);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(when);
+      osc.stop(when + 0.05);
+      practiceActiveNodes.push({ gain: g.gain });
+    }
+
+    function playBass(freq, when, duration) {
+      const ctx = ensureAudio();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, when);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(420, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(0.18, when + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      osc.start(when);
+      osc.stop(when + duration + 0.02);
+      practiceActiveNodes.push({ gain: g.gain });
+    }
+
+    function playPadChord(midis, when, duration) {
+      const ctx = ensureAudio();
+      midis.forEach((midi, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = i === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(midiToFreq(midi), when);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, when);
+        filter.frequency.exponentialRampToValueAtTime(700, when + duration);
+        const peak = 0.07 / Math.sqrt(midis.length);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime(peak, when + 0.03);
+        g.gain.exponentialRampToValueAtTime(peak * 0.55, when + duration * 0.45);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        osc.start(when);
+        osc.stop(when + duration + 0.05);
+        practiceActiveNodes.push({ gain: g.gain });
+      });
+    }
+
+    function schedulePracticeBeat() {
+      if (!practicePlaying) return;
+      const ctx = ensureAudio();
+      const progression = buildProgression();
+      const secPerBeat = 60 / practiceTempo;
+      const now = ctx.currentTime;
+      if (practiceNextBeatAt < now) practiceNextBeatAt = now + 0.02;
+
+      const when = practiceNextBeatAt;
+      const chord = progression[practiceChordIndex];
+      const isDownbeat = practiceBeat === 0;
+      const barDuration = secPerBeat * 4;
+
+      playClick(when, isDownbeat);
+      if (isDownbeat) {
+        playPadChord(chord.midis, when, barDuration * 0.92);
+        playBass(midiToFreq(chord.rootMidi), when, secPerBeat * 1.6);
+      } else if (practiceBeat === 2) {
+        playBass(midiToFreq(chord.rootMidi + 12), when, secPerBeat * 1.2);
+      }
+
+      updateProgressionHighlight();
+      updateBeatMeter();
+
+      practiceBeat += 1;
+      if (practiceBeat >= 4) {
+        practiceBeat = 0;
+        practiceChordIndex = (practiceChordIndex + 1) % progression.length;
+      }
+      practiceNextBeatAt = when + secPerBeat;
+      const delayMs = Math.max(0, (practiceNextBeatAt - ctx.currentTime) * 1000 - 25);
+      practiceTimer = setTimeout(schedulePracticeBeat, delayMs);
+    }
+
+    function startPractice() {
+      stopChord();
+      stopPracticeAudio();
+      practicePlaying = true;
+      practiceChordIndex = 0;
+      practiceBeat = 0;
+      practiceNextBeatAt = 0;
+      updatePracticeTransportUI();
+      schedulePracticeBeat();
+    }
+
+    function togglePractice() {
+      if (practicePlaying) stopPractice();
+      else startPractice();
+    }
+
+    function updatePracticeTransportUI() {
+      const btn = document.getElementById("practicePlayBtn");
+      if (!btn) return;
+      btn.textContent = practicePlaying ? "Stop" : "Play";
+      btn.classList.toggle("playing", practicePlaying);
+      btn.setAttribute("aria-pressed", practicePlaying ? "true" : "false");
+    }
+
+    function updateProgressionHighlight() {
+      document.querySelectorAll("#progressionChords .prog-chord").forEach((node, i) => {
+        node.classList.toggle("active", practicePlaying && i === practiceChordIndex);
+      });
+    }
+
+    function updateBeatMeter() {
+      document.querySelectorAll("#beatMeter .beat-dot").forEach((dot) => {
+        const beat = Number(dot.dataset.beat);
+        dot.classList.toggle("on", practicePlaying && beat === practiceBeat);
+      });
+    }
+
+    function renderProgression() {
+      const progression = buildProgression();
+      const major = currentQuality === "major";
+      const jamV = !major && minorVariant === "jam";
+      const label = major
+        ? "I – IV – V – I"
+        : jamV
+          ? "i – iv – V – i"
+          : "i – iv – v – i";
+      document.getElementById("progressionLabel").textContent = label;
+      document.getElementById("progressionChords").replaceChildren(
+        ...progression.map((chord) =>
+          el("div", { className: "prog-chord" }, [
+            el("span", { className: "roman", text: chord.roman }),
+            el("span", { className: "name", text: chord.name }),
+          ])
+        )
+      );
+      updateProgressionHighlight();
+
+      const hint = document.getElementById("practiceHint");
+      const styleNote = major
+        ? "Major I–IV–V"
+        : jamV
+          ? "Minor with major V (common jam)"
+          : "Natural minor (all minor chords)";
+      hint.replaceChildren(
+        document.createTextNode("Solo with the "),
+        el("strong", { text: currentKeyData().label }),
+        document.createTextNode(` CAGED shapes below · ${styleNote} · one bar each chord`)
+      );
+    }
+
+    function renderPracticeLegend() {
+      const legend = currentLegend();
+      document.getElementById("practiceLegend").replaceChildren(
+        el("span", {}, [el("i", { className: "dot root" }), " Root"]),
+        el("span", {}, [el("i", { className: "dot chord" }), ` ${legend.chord}`]),
+        el("span", {}, [el("i", { className: "dot pent" }), ` ${legend.pent}`]),
+        el("span", {
+          style: "color:var(--muted)",
+          text: "Use these positions over the whole progression",
+        })
+      );
+    }
+
+    function renderPractice() {
+      renderPracticeTabs();
+      renderProgression();
+      renderPracticeLegend();
+      const keyData = currentKeyData();
+      document.getElementById("practiceKeyMeta").replaceChildren(...buildKeyMetaNodes(keyData));
+      renderShapes(keyData, "practiceShapes", practiceMode);
+      applyDiagramScale("#panelPractice");
+      document.getElementById("practiceTempoValue").textContent = `${practiceTempo} BPM`;
+      updatePracticeTransportUI();
+      updateBeatMeter();
+    }
+
+    function setAppTab(tab) {
+      appTab = tab;
+      const review = tab === "review";
+      document.getElementById("panelReview").hidden = !review;
+      document.getElementById("panelPractice").hidden = review;
+      document.getElementById("tabReview").classList.toggle("active", review);
+      document.getElementById("tabPractice").classList.toggle("active", !review);
+      document.getElementById("tabReview").setAttribute("aria-selected", review ? "true" : "false");
+      document.getElementById("tabPractice").setAttribute("aria-selected", review ? "false" : "true");
+      if (review) stopPractice();
+      else stopChord();
+      render();
+    }
+
+    function bindAppTabs() {
+      document.getElementById("tabReview").addEventListener("click", () => setAppTab("review"));
+      document.getElementById("tabPractice").addEventListener("click", () => setAppTab("practice"));
+    }
+
+    function bindPracticeControls() {
+      document.getElementById("practicePlayBtn").addEventListener("click", togglePractice);
+      const tempo = document.getElementById("practiceTempo");
+      tempo.addEventListener("input", () => {
+        practiceTempo = Number(tempo.value);
+        document.getElementById("practiceTempoValue").textContent = `${practiceTempo} BPM`;
+      });
     }
 
     function render() {
@@ -1167,10 +1805,13 @@
       renderFooter();
       const keyData = currentKeyData();
       renderKeyMeta(keyData);
-      renderShapes(keyData);
-      applyDiagramScale();
+      renderShapes(keyData, "shapes", mode);
+      applyDiagramScale("#panelReview");
+      if (appTab === "practice") renderPractice();
     }
 
+    bindAppTabs();
+    bindPracticeControls();
     bindDiagramScale();
     render();
   </script>
